@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "token-budget"
+version = "1.0.0"
+description = "Token budget monitoring and kill-switches for autonomous AI agents."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [
+    { name = "Hemanth HM", email = "hemanth.hm@gmail.com" },
+]
+keywords = ["llm", "tokens", "budget", "ai-agents", "kill-switch", "monitoring"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries",
+]
+
+[project.urls]
+Homepage = "https://github.com/nicedoc/token-budget-py"
+Repository = "https://github.com/nicedoc/token-budget-py"
+Blog = "https://h3manth.com/scribe/zero-overhead-token-budget/"
