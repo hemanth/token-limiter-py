@@ -6,9 +6,9 @@ import random
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from token_budget import token_budget, from_raw
+from token_limiter import token_limiter, from_raw
 
-budget = token_budget(
+budget = token_limiter(
     max_tokens=100_000,
     max_cost=2.00,
     input_rate=0.00125,     # Gemini 2.5 Pro rates

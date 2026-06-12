@@ -1,17 +1,17 @@
-# token-budget
+# token-limiter
 
 Token budget monitoring and kill-switches for autonomous AI agents. Zero dependencies.
 
 ```bash
-pip install token-budget
+pip install token-limiter
 ```
 
 ## Quick start
 
 ```python
-from token_budget import token_budget, from_openai
+from token_limiter import token_limiter, from_openai
 
-budget = token_budget(max_tokens=500_000, max_cost=5.00)
+budget = token_limiter(max_tokens=500_000, max_cost=5.00)
 
 response = openai.chat.completions.create(model="gpt-4o", messages=messages)
 budget.record(from_openai(response))
@@ -27,7 +27,7 @@ if not budget.ok:
 One adapter per provider. Each returns `{ input, output, reasoning }`:
 
 ```python
-from token_budget import from_openai, from_gemini, from_anthropic, from_ollama, from_raw
+from token_limiter import from_openai, from_gemini, from_anthropic, from_ollama, from_raw
 
 budget.record(from_openai(response))             # OpenAI, Groq, Together, Fireworks, LM Studio
 budget.record(from_gemini(response))             # Google AI Studio, Vertex
@@ -38,7 +38,7 @@ budget.record(from_raw(3200, 800, reasoning=5400))  # raw numbers
 
 Works with any provider that returns token counts. If yours isn't listed, use `from_raw()`.
 
-## What `token_budget()` gives you
+## What `token_limiter()` gives you
 
 ```python
 budget.ok          # should the agent continue?
@@ -53,7 +53,7 @@ budget.analyze()   # run anomaly detection
 ## Config
 
 ```python
-budget = token_budget(
+budget = token_limiter(
     max_tokens=500_000,            # token ceiling
     max_cost=5.00,                 # dollar ceiling
     max_duplicate_calls=3,         # identical tool calls before kill
@@ -76,7 +76,7 @@ budget.on("tripped", lambda e: print(e["violations"]))     # circuit breaker fir
 If you need more control, the internals are exported too:
 
 ```python
-from token_budget import TokenTracker, BudgetMonitor, KillSwitch, AnomalyDetector
+from token_limiter import TokenTracker, BudgetMonitor, KillSwitch, AnomalyDetector
 ```
 
 ## Demo
@@ -90,7 +90,7 @@ Simulates 20 turns across healthy → degrading → rogue phases. Kill-switch tr
 ## Related
 
 - [Feature request on Antigravity SDK](https://github.com/google-antigravity/antigravity-sdk-python/issues/59)
-- [Blog: Building Kill-Switches for Autonomous AI Agents](https://h3manth.com/scribe/zero-overhead-token-budget/)
+- [Blog: Building Kill-Switches for Autonomous AI Agents](https://h3manth.com/scribe/zero-overhead-token-limiter/)
 
 ## License
 

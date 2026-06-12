@@ -1,4 +1,4 @@
-"""Unified token-budget monitor factory."""
+"""Unified token-limiter monitor factory."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from .tracker import CumulativeUsage, CostEstimate, TurnRecord
 class _Monitor:
     """Unified monitor wiring tracking, budgets, and kill-switches.
 
-    Create via ``token_budget()`` — not instantiated directly.
+    Create via ``token_limiter()`` — not instantiated directly.
     """
 
     def __init__(
@@ -124,7 +124,7 @@ class _Monitor:
         return self
 
 
-def token_budget(
+def token_limiter(
     *,
     max_tokens: int = 1_000_000,
     max_cost: float = 10.0,
@@ -134,7 +134,7 @@ def token_budget(
     output_rate: float = 0.03,
     reasoning_rate: float = 0.05,
 ) -> _Monitor:
-    """Create a unified token-budget monitor.
+    """Create a unified token-limiter monitor.
 
     Wires together ``TokenTracker``, ``BudgetMonitor``, ``KillSwitch``,
     and ``AnomalyDetector`` into a single ``record() → ok`` API.

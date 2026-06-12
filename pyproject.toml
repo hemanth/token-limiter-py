@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "token-budget"
+name = "token-limiter"
 version = "1.0.0"
 description = "Token budget monitoring and kill-switches for autonomous AI agents."
 readme = "README.md"
@@ -26,6 +26,6 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/nicedoc/token-budget-py"
-Repository = "https://github.com/nicedoc/token-budget-py"
-Blog = "https://h3manth.com/scribe/zero-overhead-token-budget/"
+Homepage = "https://github.com/nicedoc/token-limiter-py"
+Repository = "https://github.com/nicedoc/token-limiter-py"
+Blog = "https://h3manth.com/scribe/zero-overhead-token-limiter/"

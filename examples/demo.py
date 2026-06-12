@@ -8,7 +8,7 @@ import math
 # Allow running from the examples/ directory or project root
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from token_budget import TokenTracker, BudgetMonitor, KillSwitch, AnomalyDetector
+from token_limiter import TokenTracker, BudgetMonitor, KillSwitch, AnomalyDetector
 
 # ── ANSI helpers ──────────────────────────────────────────────
 RESET = "\x1b[0m"
